@@ -1,38 +1,61 @@
-﻿namespace YMH219_ChatApp;
+﻿using System.Windows.Forms;
 
-partial class Form1
+namespace YMH219_ChatApp
 {
-    /// <summary>
-    ///  Required designer variable.
-    /// </summary>
-    private System.ComponentModel.IContainer components = null;
-
-    /// <summary>
-    ///  Clean up any resources being used.
-    /// </summary>
-    /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
-    protected override void Dispose(bool disposing)
+    partial class Form1
     {
-        if (disposing && (components != null))
+        private System.ComponentModel.IContainer components = null;
+        public TabControl tabControl;
+        public TabPage tabClient, tabServer;
+        public TextBox txtHost, txtUsername, txtMessage;
+        public NumericUpDown numPort, numServerPort;
+        public Button btnConnect, btnDisconnect, btnSend, btnSaveHistory;
+        public Button btnStartServer, btnStopServer;
+        public Label lblClientStatus, lblServerStatus;
+        public RichTextBox rtbChat;
+        public ListBox lbOnlineUsers, lbServerLogs;
+        public ListView lvConnectedClients;
+        public StatusStrip statusStrip;
+        public ToolStripStatusLabel statusText, statusStudent;
+
+        protected override void Dispose(bool disposing)
         {
-            components.Dispose();
+            if (disposing && (components != null)) components.Dispose();
+            base.Dispose(disposing);
         }
-        base.Dispose(disposing);
+
+        private void InitializeComponent()
+        {
+            this.components = new System.ComponentModel.Container();
+            this.tabControl = new TabControl();
+            this.tabClient = new TabPage();
+            this.tabServer = new TabPage();
+            this.statusStrip = new StatusStrip();
+            this.statusText = new ToolStripStatusLabel();
+            this.statusStudent = new ToolStripStatusLabel();
+
+            BuildClientTab();
+            BuildServerTab();
+
+            this.tabControl.Controls.Add(this.tabClient);
+            this.tabControl.Controls.Add(this.tabServer);
+            this.tabControl.Dock = DockStyle.Fill;
+
+            this.statusStrip.Items.AddRange(new ToolStripItem[] { this.statusText, this.statusStudent });
+            this.statusText.Spring = true;
+            this.statusText.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.statusText.Text = "Hazır | Sunucu başlatabilir veya bağlanabilirsiniz.";
+            this.statusStudent.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
+            this.statusStudent.Text = "Mustafa Murat Hilaloğlu (240541025) - YMH219";
+
+            this.ClientSize = new System.Drawing.Size(900, 600);
+            this.Controls.Add(this.tabControl);
+            this.Controls.Add(this.statusStrip);
+            this.MinimumSize = new System.Drawing.Size(780, 480);
+            this.Name = "Form1";
+            this.StartPosition = FormStartPosition.CenterScreen;
+            this.Text = "YMH219 - İstemci-Sunucu Chat Uygulaması (Mustafa Murat Hilaloğlu)";
+            this.FormClosing += new FormClosingEventHandler(this.Form1_FormClosing);
+        }
     }
-
-    #region Windows Form Designer generated code
-
-    /// <summary>
-    ///  Required method for Designer support - do not modify
-    ///  the contents of this method with the code editor.
-    /// </summary>
-    private void InitializeComponent()
-    {
-        components = new System.ComponentModel.Container();
-        AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(800, 450);
-        Text = "Form1";
-    }
-
-    #endregion
 }
